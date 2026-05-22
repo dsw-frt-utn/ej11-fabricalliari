@@ -22,7 +22,7 @@ public class CasoLinq
     
     public void Agregar(Libro libro)  => _libros.Add(libro);
 
-    public Libro? GetPrimero() => _libros.FirstOrDefault();
+    public Libro? GetPrimero() => _libros.FirstOrDefault(); //Si la coleccion es nula, en first o firstordefault devuelve null. 
 
     public Libro? GetUltimo() => _libros.LastOrDefault();
 
@@ -30,20 +30,20 @@ public class CasoLinq
 
     public decimal GetPromedioPrecios() => _libros.Average(l => l.Precio);
 
-    public List<Libro> GetListById() => _libros.Where(l => l.Id > 15).ToList();
+    public IEnumerable<Libro> GetListById() => _libros.Where(l => l.Id > 15).ToList();
 
-    public List<String> GetLibros() => _libros.Select(l => $"{l.Titulo}, Precio: {l.Precio:C}").ToList();
+    public IEnumerable<String> GetLibros() => _libros.Select(l => $"{l.Titulo}, Precio: {l.Precio:C}").ToList(); //Usar Ienumerable, ya que el Ienumerable devuelve una list de las iteraciones, el List<> Devuelve todo, usando mas recursos.
 
     public Libro? GetMayorPrecio() => _libros.MaxBy(l => l.Precio);
 
     public Libro? GetMenorPrecio() => _libros.MinBy(l => l.Precio);
 
-    public List<Libro> GetMayorPromedio()
+    public IEnumerable<Libro> GetMayorPromedio()
     {
         decimal promedio = GetPromedioPrecios();
         return _libros.Where(l => l.Precio > promedio).ToList();
 
     }
 
-    public List<Libro> OrdenarDescendente() => _libros.OrderByDescending(l => l.Titulo).ToList();
+    public IEnumerable<Libro> OrdenarDescendente() => _libros.OrderByDescending(l => l.Titulo).ToList();
 }
