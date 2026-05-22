@@ -1,4 +1,6 @@
-﻿namespace Dsw2026Ej11.Collections;
+﻿using Dsw2026Ej11.Domain;
+
+namespace Dsw2026Ej11.Collections;
 
 /*
  * Para cada punto crear un método que permita:
@@ -16,4 +18,32 @@
  */
 public class CasoLinq
 {
+    private List<Libro> _libros = new List<Libro>();
+    
+    public void Agregar(Libro libro)  => _libros.Add(libro);
+
+    public Libro? GetPrimero() => _libros.FirstOrDefault(); //Si la coleccion es nula, en first o firstordefault devuelve null. 
+
+    public Libro? GetUltimo() => _libros.LastOrDefault();
+
+    public decimal GetTotalPrecios() => _libros.Sum(l => l.Precio);
+
+    public decimal GetPromedioPrecios() => _libros.Average(l => l.Precio);
+
+    public IEnumerable<Libro> GetListById() => _libros.Where(l => l.Id > 15).ToList();
+
+    public IEnumerable<String> GetLibros() => _libros.Select(l => $"{l.Titulo}, Precio: {l.Precio:C}").ToList(); //Usar Ienumerable, ya que el Ienumerable devuelve una list de las iteraciones, el List<> Devuelve todo, usando mas recursos.
+
+    public Libro? GetMayorPrecio() => _libros.MaxBy(l => l.Precio);
+
+    public Libro? GetMenorPrecio() => _libros.MinBy(l => l.Precio);
+
+    public IEnumerable<Libro> GetMayorPromedio()
+    {
+        decimal promedio = GetPromedioPrecios();
+        return _libros.Where(l => l.Precio > promedio).ToList();
+
+    }
+
+    public IEnumerable<Libro> OrdenarDescendente() => _libros.OrderByDescending(l => l.Titulo).ToList();
 }
